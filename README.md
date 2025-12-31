@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# **G Markdown Writer**
 
-## Getting Started
+Markdownで執筆した文章を、**Scrapbox (Cosense)** および **Discord** の記法へリアルタイムで変換・プレビューできる、執筆特化型ウェブアプリケーションです。
 
-First, run the development server:
+## **🌟 特徴**
 
-```bash
+* **リアルタイム変換**: Markdownを入力すると、即座にScrapboxとDiscordの記法に変換。  
+* **シンクロスクロール**: エディタとプレビューのスクロール位置を完全に同期。  
+* **高度な履歴管理**: カスタムフックによるUndo/Redo（元に戻す・やり直し）機能。  
+* **プラットフォーム最適化**:  
+  * **Scrapbox**: ブラケティング記法、リストのタブ変換、見出しの強調変換に対応。  
+  * **Discord**: 見出し、太字、ネタバレ防止（||）対応。2000文字制限の自動計算と分割コピー機能付き。  
+* **クリーンなUI**: 目に優しいグリーンを基調としたデザイン。Discordプレビューは専用のダークモードを適用。
+* **柔軟なエクスポート**: 表示中のタブに合わせて、.md や .txt などの拡張子を動的に選択して保存可能。
+
+## **🛠 技術スタック**
+
+* **Framework**: [Next.js (App Router)](https://nextjs.org/)  
+* **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)  
+* **State Management**: React Hooks (useState, useCallback, useRef)  
+* **Markdown Rendering**: react-markdown, remark-gfm
+
+## **🚀 はじめに**
+
+### **インストール**
+
+npm install  
+\# または  
+yarn install
+
+### **開発サーバーの起動**
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 を開いて使用を開始してください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## **📂 ディレクトリ構成**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* /app: ページの統合ロジック  
+* /components: UIパーツ（Editor, PreviewPane, Header）  
+* /hooks: カスタムロジック（履歴管理、スクロール同期）  
+* /utils: 変換エンジン（正規表現ロジック）
 
-## Learn More
+## **📜 ライセンス**
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT License
